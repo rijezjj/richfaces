@@ -6,7 +6,7 @@ URL = "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile
 
 async def main():
     res = {}
-    async with AsyncCamoufox(headless=False, humanize=True, geoip=True, os=["linux","macos","windows"]) as browser:
+    async with AsyncCamoufox(headless=False, humanize=True, geoip=True) as browser:
         page = await browser.new_page()
         await page.goto(URL, wait_until="domcontentloaded", timeout=120000)
         title = ""
