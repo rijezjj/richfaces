@@ -1,0 +1,26 @@
+name: cf3
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  cf3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install camoufox
+        run: |
+          pip install -q "camoufox[geoip]"
+          python -m camoufox fetch
+      - name: run
+        run: |
+          mkdir -p out
+          xvfb-run -a -s "-screen 0 1440x1000x24" python cf3.py || true
+          ls -la out
+          git config user.email "418309356@qq.com"
+          git config user.name "gh-actions"
+          git add -A out
+          git commit -m "cf3 camoufox" || true
+          git push origin HEAD:cf3 || true
