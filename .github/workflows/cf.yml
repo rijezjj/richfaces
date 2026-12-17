@@ -1,0 +1,63 @@
+name: cf
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  cf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install playwright
+        run: |
+          pip install -q playwright
+          playwright install --with-deps chromium
+      - name: open apkpure in browser
+        run: |
+          cat > /tmp/cf.py <<'EOF'
+          from playwright.sync_api import sync_playwright
+          import re, json, time
+          urls = [
+            "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile",
+            "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile/download",
+          ]
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled","--no-sandbox"])
+              ctx = b.new_context(
+                  user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  viewport={"width":1366,"height":900}, locale="en-US")
+              ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
+              page = ctx.new_page()
+              out = {}
+              for i,u in enumerate(urls):
+                  try:
+                      page.goto(u, wait_until="domcontentloaded", timeout=60000)
+                  except Exception as e:
+                      out[f"err{i}"] = str(e)[:200]
+                  for _ in range(12):
+                      time.sleep(2)
+                      t = page.title()
+                      if "just a moment" not in t.lower() and "attention required" not in t.lower():
+                          break
+                  html = page.content()
+                  open(f"out/page{i+1}.html","w").write(html)
+                  out[f"title{i}"] = page.title()
+                  out[f"len{i}"] = len(html)
+                  links = sorted(set(re.findall(r'href="([^"]+)"', html)))
+                  out[f"dl{i}"] = [l for l in links if ("download" in l.lower() or "apk" in l.lower() or "d.apkpure" in l)][:40]
+                  out[f"pkg{i}"] = "ai.nousresearch.hermes.mobile" in html
+              open("out/cf.json","w").write(json.dumps(out, indent=1))
+              page.screenshot(path="out/shot.png", full_page=False)
+              print(json.dumps(out, indent=1)[:4000])
+              b.close()
+          EOF
+          mkdir -p out
+          python /tmp/cf.py || true
+          ls -la out
+          git config user.email "418309356@qq.com"
+          git config user.name "gh-actions"
+          git add -A out
+          git commit -m "cf challenge results" || true
+          git push origin HEAD:cf
