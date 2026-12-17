@@ -1,0 +1,11 @@
+name: pw
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  pw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: bash pw.sh
