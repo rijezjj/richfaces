@@ -1,0 +1,6 @@
+ip=20.106.199.121
+url1=https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile code=403 bytes=5386 type=HTML document, ASCII text, with very long lines (5386), with no line terminators
+url2=https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile/download code=403 bytes=5420 type=HTML document, ASCII text, with very long lines (5420), with no line terminators
+url3=https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile/versions code=403 bytes=5417 type=HTML document, ASCII text, with very long lines (5417), with no line terminators
+url4=https://d.apkpure.com/b/APK/ai.nousresearch.hermes.mobile?version=latest code=403 bytes=5386 type=HTML document, ASCII text, with very long lines (5386), with no line terminators
+url5=https://d.apkpure.com/b/XAPK/ai.nousresearch.hermes.mobile?version=latest code=403 bytes=5392 type=HTML document, ASCII text, with very long lines (5392), with no line terminators
