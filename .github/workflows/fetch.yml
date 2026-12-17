@@ -1,0 +1,31 @@
+name: fetch
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe apkpure
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          mkdir -p out
+          echo "ip=$(curl -s -m 15 https://api.ipify.org)" > out/status.txt
+          i=0
+          for u in \
+            "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile" \
+            "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile/download" \
+            "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile/versions" \
+            "https://d.apkpure.com/b/APK/ai.nousresearch.hermes.mobile?version=latest" \
+            "https://d.apkpure.com/b/XAPK/ai.nousresearch.hermes.mobile?version=latest" ; do
+            i=$((i+1))
+            code=$(curl -s -o out/page$i.bin -D out/hdr$i.txt -w '%{http_code}' -m 60 -A "$UA" -H 'Accept-Language: en-US,en;q=0.9' -L "$u")
+            echo "url$i=$u code=$code bytes=$(wc -c < out/page$i.bin) type=$(file -b out/page$i.bin | cut -c1-80)" >> out/status.txt
+          done
+          cat out/status.txt
+          git config user.email "418309356@qq.com"
+          git config user.name "gh-actions"
+          git add -A out
+          git commit -m "probe results"
+          git push origin HEAD:fetch
