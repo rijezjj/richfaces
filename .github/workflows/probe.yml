@@ -1,0 +1,15 @@
+name: probe
+on: [push, workflow_dispatch]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check egress and apkpure access
+        run: |
+          echo "ip: $(curl -s -m 15 https://api.ipify.org)"
+          for u in "https://apkpure.com/hermes-agent-on-android/ai.nousresearch.hermes.mobile" "https://apkpure.net/hermes-agent-on-android/ai.nousresearch.hermes.mobile" "https://d.apkpure.com/b/APK/ai.nousresearch.hermes.mobile?version=latest"; do
+            code=$(curl -s -o /tmp/out -w '%{http_code}' -m 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' -L "$u")
+            echo "URL $u -> $code size=$(wc -c < /tmp/out)"
+            grep -o -m1 -i 'hermes[^<"]\{0,60\}' /tmp/out | head -3
+            grep -o -m3 -i 'href="[^"]*download[^"]*"' /tmp/out | head -5
+          done
