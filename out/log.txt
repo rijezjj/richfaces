@@ -1,10 +1,10 @@
-Thu Dec 17 11:12:56 UTC 2026
+Thu Dec 17 11:14:14 UTC 2026
 
 [notice] A new release of pip is available: 26.3 -> 26.3.1
 [notice] To update, run: pip install --upgrade pip
 Camoucat v159.0-beta.48 installed.
 Path: /home/runner/.cache/camoucat/browsers/official/159.0-beta.48-712e6b1c
-  Downloading GeoIP AIO by daijro ━━━━━━━━━━━━━━ 54.3/54.3 MB 492.2 MB/s 0:00:00
+  Downloading GeoIP AIO by daijro ━━━━━━━━━━━━━━ 54.3/54.3 MB 455.4 MB/s 0:00:00
   Extracting GeoIP AIO by daijro  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
 Downloading fpgen model model-2/2026: https://github.com/scrapfly/fingerprint-generator/releases/download/model-2/2026/model-release.zip
 camoucat           0.5.12
@@ -14,64 +14,21 @@ playwright         1.62.0
 /usr/bin/xvfb-run
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoufox/__init__.py:6: FutureWarning: Camoufox is now Camoucat. Install the `camoucat` package and use `camoucat` where you used `camoufox`: `import camoucat`, the `camoucat` command and CAMOUCAT_* environment variables. The `camoufox` name still works for now.
   alias(globals(), "camoucore.camoucat")
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/fingerprints.py", line 1722, in generate_fingerprint
-    fingerprint = _generator().generate(browser='Firefox', **conditions, **screen_conditions)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fpgen/generator.py", line 113, in generate
-    build_evidence(conditions, evidence, strict=strict)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fpgen/utils.py", line 479, in build_evidence
-    raise InvalidConstraints(
-fpgen.exceptions.InvalidConstraints: The passed function (<function generate_fingerprint.<locals>.<lambda> at 0x7b8f21df1b20>) yielded no possible values for "os"
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/richfaces/richfaces/cf3.py", line 54, in <module>
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/richfaces/richfaces/cf3.py", line 9, in main
-    async with AsyncCamoufox(headless=False, humanize=True, geoip=True, os=["linux","macos","windows"]) as browser:
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/launcher/async_api.py", line 29, in __aenter__
-    self.browser = await self._new_browser(_playwright)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/async_api.py", line 46, in _new_browser
-    return await AsyncNewBrowser(playwright, **self.launch_options)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/async_api.py", line 116, in AsyncNewBrowser
-    browser, os = await _new_browser(
-                  ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/async_api.py", line 148, in _new_browser
-    from_options = await asyncio.get_event_loop().run_in_executor(
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/utils.py", line 1213, in wrapper
-    return build(**with_defaults(kwargs, names))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/utils.py", line 1678, in launch_options
-    fingerprint = generate_fingerprint(
-                  ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/camoucore/camoucat/fingerprints.py", line 1729, in generate_fingerprint
-    fingerprint = _generator().generate(browser='Firefox', **conditions)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fpgen/generator.py", line 113, in generate
-    build_evidence(conditions, evidence, strict=strict)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fpgen/utils.py", line 479, in build_evidence
-    raise InvalidConstraints(
-fpgen.exceptions.InvalidConstraints: The passed function (<function generate_fingerprint.<locals>.<lambda> at 0x7b8f21df1b20>) yielded no possible values for "os"
-EXIT=1
-total 16
-drwxr-xr-x 2 runner runner 4096 Dec 17 11:12 .
-drwxr-xr-x 5 runner runner 4096 Dec 17 11:12 ..
--rw-r--r-- 1 runner runner 5493 Dec 17 11:13 log.txt
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py:59: LeakWarning: Canvas and WebGL readback return random data, as privacy.resistFingerprinting does in LibreWolf, Tor Browser and Mullvad Browser. Stock Firefox does not do this, so the browser reads as a privacy-hardened Firefox. It is on because the identity claims another OS or GPU than this machine's, whose canvas would show the real one. Pass `canvas_noise=False` to keep stock canvas behaviour.
+If this is intentional, pass `i_know_what_im_doing=True`.
+  result = self.fn(*self.args, **self.kwargs)
+{
+ "title": "Just a moment...",
+ "len": 44751,
+ "pkg": true,
+ "dl": []
+}
+done
+EXIT=0
+total 96
+drwxr-xr-x 2 runner runner  4096 Dec 17 11:15 .
+drwxr-xr-x 5 runner runner  4096 Dec 17 11:14 ..
+-rw-r--r-- 1 runner runner 44751 Dec 17 11:15 camoufox.html
+-rw-r--r-- 1 runner runner 35602 Dec 17 11:15 camoufox.jpg
+-rw-r--r-- 1 runner runner   423 Dec 17 11:15 cf3.json
+-rw-r--r-- 1 runner runner  1837 Dec 17 11:15 log.txt
